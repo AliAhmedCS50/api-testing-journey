@@ -1,0 +1,12 @@
+# Java / Maven (REST Assured)
+target/
+*.class
+.idea/
+*.iml
+# Node / Newman
+node_modules/
+newman/
+# Secrets
+.env
+*.local.json
+.DS_Store
