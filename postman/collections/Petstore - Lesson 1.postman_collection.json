@@ -397,6 +397,99 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "8. Get pet - invalid id",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 code should be return for invalid id\", ()=>{",
+              "",
+              "    pm.response.to.have.status(400);",
+              "",
+              "})",
+              "",
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Error message does not expose internal details\", () => {",
+              "    pm.expect(body.message).to.not.include(\"Exception\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/pet/abc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pet",
+            "abc"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "9. Create pet - invalid body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const body = pm.response.json();",
+              "",
+              "pm.test(\"Invalid body is rejected with 405 (per spec)\", () => {",
+              "    pm.response.to.have.status(405);",
+              "});",
+              "",
+              "pm.test(\"Pet with missing required field is not created\", () => {",
+              "    pm.expect(body).to.not.have.property(\"id\");",
+              "});",
+              "",
+              "pm.test(\"ID is a JavaScript-safe integer\", () => {",
+              "    pm.expect(Number.isSafeInteger(body.id)).to.be.true;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": 123 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/pet",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "pet"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [

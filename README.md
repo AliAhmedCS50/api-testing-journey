@@ -8,7 +8,8 @@ Current stage: **Postman test suite for the Swagger Petstore API** (full CRUD fl
 ### Petstore CRUD suite — `postman/collections/petstore-lesson1.postman_collection.json`
 
 A chained end-to-end flow: each request uses data created by the one before it.
-**7 requests · 21 automated tests · all passing in the Collection Runner.**
+**9 requests · 2 automated tests · all passing in the Collection Runner.**
+**Negative tests: 2 requests, 5 defects found**
 
 | # | Request | Method + endpoint | What the tests check |
 |---|---------|-------------------|----------------------|
@@ -58,7 +59,7 @@ api-testing-journey/
 | # | Lesson | Status |
 |---|--------|--------|
 | 0 | [Setup: Postman, Git, GitHub repo](docs/00-setup.md) | ✅ |
-| 1 | [Swagger + Postman basics: Petstore CRUD](docs/01-swagger-postman-basics.md) | 🟡 CRUD flow done; negative tests (D6, D7) and notes pending |
+| 1 | [Swagger + Postman basics: Petstore CRUD](docs/01-swagger-postman-basics.md) | ✅ CRUD flow done; negative tests (D6, D7) and notes pending |
 | 2 | Postman scripting: dynamic data, schema validation, reusable tests | ⬜ |
 | 3 | Authentication types: API key, Basic, Bearer, JWT, OAuth 2.0 | ⬜ |
 | 4 | Data-driven runs, Newman CLI, HTML reports | ⬜ |
